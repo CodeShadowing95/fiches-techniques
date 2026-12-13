@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte · Le Bistrot de Camille</title>
+  <meta name="description" content="La carte du Bistrot de Camille : entrées, plats et desserts de saison, avec leurs allergènes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="logo" href="index.html">Le Bistrot <span>de Camille</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="carte.html" aria-current="page">La carte</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="conteneur section">
+      <h1>La carte</h1>
+      <p class="chapo">Notre carte change avec les saisons. Les allergènes de chaque plat sont indiqués sous sa description, selon les 14 allergènes majeurs de la réglementation européenne.</p>
+      <nav class="sommaire" aria-label="Rubriques de la carte">
+        <a href="#entrees">Entrées</a>
+        <a href="#plats">Plats</a>
+        <a href="#desserts">Desserts</a>
+      </nav>
+    </div>
+
+    <section class="conteneur section" id="entrees" aria-labelledby="titre-entrees">
+      <h2 id="titre-entrees">Entrées</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Velouté de potimarron</h3>
+            <p class="prix">8,00&nbsp;€</p>
+          </div>
+          <p>Crème fouettée à la noisette, croûtons maison.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Lait</li>
+            <li class="allergene">Fruits à coque</li>
+            <li class="allergene">Gluten</li>
+          </ul>
+        </article>
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Œuf parfait, champignons des bois</h3>
+            <p class="prix">9,50&nbsp;€</p>
+          </div>
+          <p>Œuf cuit à 64 °C, poêlée de girolles, jus de volaille.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Œuf</li>
+            <li class="allergene">Céleri</li>
+          </ul>
+        </article>
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Poireaux vinaigrette</h3>
+            <p class="prix">7,50&nbsp;€</p>
+          </div>
+          <p>Poireaux fondants, vinaigrette à la moutarde, herbes fraîches.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Moutarde</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="conteneur section" id="plats" aria-labelledby="titre-plats">
+      <h2 id="titre-plats">Plats</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Blanquette de veau à l'ancienne</h3>
+            <p class="prix">16,50&nbsp;€</p>
+          </div>
+          <p>Veau mijoté trois heures, sauce crémée au citron, riz pilaf.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Lait</li>
+            <li class="allergene">Œuf</li>
+            <li class="allergene">Céleri</li>
+          </ul>
+        </article>
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Dos de cabillaud, beurre blanc</h3>
+            <p class="prix">19,00&nbsp;€</p>
+          </div>
+          <p>Cabillaud nacré, beurre blanc au vin, purée de céleri.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Poisson</li>
+            <li class="allergene">Lait</li>
+            <li class="allergene">Céleri</li>
+            <li class="allergene">Sulfites</li>
+          </ul>
+        </article>
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Risotto de saison aux légumes</h3>
+            <p class="prix">15,00&nbsp;€</p>
+          </div>
+          <p>Riz carnaroli, courges rôties, parmesan, sauge.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Lait</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="conteneur section" id="desserts" aria-labelledby="titre-desserts">
+      <h2 id="titre-desserts">Desserts</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Tarte fine aux pommes</h3>
+            <p class="prix">7,50&nbsp;€</p>
+          </div>
+          <p>Pâte feuilletée maison, pommes caramélisées, glace vanille.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Gluten</li>
+            <li class="allergene">Lait</li>
+            <li class="allergene">Œuf</li>
+          </ul>
+        </article>
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Mousse au chocolat noir</h3>
+            <p class="prix">7,00&nbsp;€</p>
+          </div>
+          <p>Chocolat 70 %, fleur de sel.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Œuf</li>
+            <li class="allergene">Lait</li>
+          </ul>
+        </article>
+        <article class="plat">
+          <div class="plat__entete">
+            <h3>Poire pochée au vin et aux épices</h3>
+            <p class="prix">6,50&nbsp;€</p>
+          </div>
+          <p>Poire pochée, sirop réduit à la cannelle et à la badiane.</p>
+          <ul class="allergenes" aria-label="Allergènes">
+            <li class="allergene">Sulfites</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <p><strong>Le Bistrot de Camille</strong><br>12 rue des Halles, 75001 Paris</p>
+      <p>Du mardi au samedi, midi et soir<br><a href="tel:+33199001234">01 99 00 12 34</a></p>
+    </div>
+  </footer>
+</body>
+</html>

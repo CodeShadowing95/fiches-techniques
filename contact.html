@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et réservation · Le Bistrot de Camille</title>
+  <meta name="description" content="Adresse, horaires et réservation en ligne du Bistrot de Camille, à Paris.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="logo" href="index.html">Le Bistrot <span>de Camille</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="carte.html">La carte</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="conteneur section">
+      <h1>Contact et réservation</h1>
+      <p class="chapo">Réservez votre table en ligne, ou appelez-nous pendant les heures d'ouverture.</p>
+    </div>
+
+    <div class="conteneur contact-grille">
+      <section class="section" aria-labelledby="titre-infos">
+        <h2 id="titre-infos">Nous trouver</h2>
+        <address>
+          Le Bistrot de Camille<br>
+          12 rue des Halles<br>
+          75001 Paris<br>
+          <a href="tel:+33199001234">01 99 00 12 34</a>
+        </address>
+
+        <table class="horaires">
+          <caption>Horaires d'ouverture</caption>
+          <thead>
+            <tr><th scope="col">Jour</th><th scope="col">Midi</th><th scope="col">Soir</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lundi</th><td colspan="2">Fermé</td></tr>
+            <tr><th scope="row">Mardi</th><td>12 h – 14 h 30</td><td>19 h – 22 h 30</td></tr>
+            <tr><th scope="row">Mercredi</th><td>12 h – 14 h 30</td><td>19 h – 22 h 30</td></tr>
+            <tr><th scope="row">Jeudi</th><td>12 h – 14 h 30</td><td>19 h – 22 h 30</td></tr>
+            <tr><th scope="row">Vendredi</th><td>12 h – 14 h 30</td><td>19 h – 23 h</td></tr>
+            <tr><th scope="row">Samedi</th><td>12 h – 14 h 30</td><td>19 h – 23 h</td></tr>
+            <tr><th scope="row">Dimanche</th><td colspan="2">Fermé</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section carte-formulaire" aria-labelledby="titre-resa">
+        <h2 id="titre-resa">Réserver une table</h2>
+        <p class="aide">Les champs marqués d'un <span aria-hidden="true">*</span><span class="visuellement-cache">astérisque</span> sont obligatoires.</p>
+        <form class="formulaire" action="#" method="post">
+          <div class="champ">
+            <label for="nom">Nom <span aria-hidden="true">*</span></label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required>
+          </div>
+          <div class="champ">
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel">
+          </div>
+          <div class="champ">
+            <label for="email">E-mail <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="champ-ligne">
+            <div class="champ">
+              <label for="date">Date <span aria-hidden="true">*</span></label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <div class="champ">
+              <label for="heure">Heure <span aria-hidden="true">*</span></label>
+              <input id="heure" name="heure" type="time" min="12:00" max="22:30" step="900" required>
+            </div>
+            <div class="champ">
+              <label for="couverts">Couverts</label>
+              <input id="couverts" name="couverts" type="number" min="1" max="10" value="2">
+            </div>
+          </div>
+          <div class="champ-case">
+            <input id="chaise" name="chaise" type="checkbox">
+            <label for="chaise">Je souhaite une chaise haute</label>
+          </div>
+          <button class="bouton" type="submit">Réserver</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <p><strong>Le Bistrot de Camille</strong><br>12 rue des Halles, 75001 Paris</p>
+      <p>Du mardi au samedi, midi et soir<br><a href="tel:+33199001234">01 99 00 12 34</a></p>
+    </div>
+  </footer>
+</body>
+</html>

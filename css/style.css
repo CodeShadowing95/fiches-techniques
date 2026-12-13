@@ -1,0 +1,459 @@
+/* ==========================================================
+   Le Bistrot de Camille · feuille de style unique
+   Approche « mobile d'abord » : les règles de base visent le
+   téléphone, les @media (min-width) ajoutent la mise en page
+   des écrans plus larges.
+   ========================================================== */
+
+/* 1. Variables : couleurs, polices, espacements ------------ */
+:root {
+  --creme: #fbf6ee;        /* fond */
+  --encre: #2b2118;        /* texte */
+  --bordeaux: #8c2f39;     /* couleur d'accent */
+  --bordeaux-fonce: #6e2430;
+  --moutarde: #f2c14e;     /* étiquettes d'allergènes */
+  --gris: #6b5e52;         /* texte secondaire */
+  --bordure: #e6dccd;
+
+  --police-titre: "Fraunces", Georgia, serif;
+  --police-texte: "Source Sans 3", system-ui, sans-serif;
+
+  --espace: 1rem;
+  --rayon: 12px;
+  --largeur-max: 72rem;
+}
+
+/* 2. Base ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;              /* pied de page toujours en bas, même sur une page courte */
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--creme);
+  color: var(--encre);
+  font: 1.0625rem/1.6 var(--police-texte);
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--bordeaux);
+}
+
+a:hover {
+  color: var(--bordeaux-fonce);
+}
+
+/* Contour visible au clavier, pour l'accessibilité */
+:focus-visible {
+  outline: 3px solid var(--bordeaux);
+  outline-offset: 3px;
+}
+
+/* 3. Utilitaires ------------------------------------------ */
+.conteneur {
+  width: min(100% - 2 * var(--espace), var(--largeur-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: calc(var(--espace) * 2);
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Lien « Aller au contenu » : visible seulement au clavier */
+.evitement {
+  position: absolute;
+  left: var(--espace);
+  top: -100px;
+  padding: 0.5rem 1rem;
+  background: var(--encre);
+  color: var(--creme);
+  z-index: 10;
+}
+
+.evitement:focus {
+  top: var(--espace);
+}
+
+.chapo {
+  font-size: 1.15rem;
+  color: var(--gris);
+  max-width: 60ch;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bordeaux);
+  color: #fff;
+  font: 700 1rem var(--police-texte);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: var(--bordeaux-fonce);
+  color: #fff;
+}
+
+/* 4. En-tête et menu (Flexbox) ---------------------------- */
+.entete {
+  background: #fff;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete__interieur {
+  display: flex;
+  flex-wrap: wrap;            /* le menu passe à la ligne sur petit écran */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--espace);
+  padding-block: 0.75rem;
+}
+
+.logo {
+  font: 700 1.4rem var(--police-titre);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--bordeaux);
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.6rem 0.8rem;     /* zone de clic d'au moins 44 px */
+  border-radius: 999px;
+  color: var(--encre);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--creme);
+}
+
+.menu a[aria-current="page"] {
+  background: var(--bordeaux);
+  color: #fff;
+}
+
+/* 5. Accueil ---------------------------------------------- */
+.hero {
+  background: #fff;
+  padding-block: calc(var(--espace) * 2);
+}
+
+.hero__grille {
+  display: grid;
+  gap: calc(var(--espace) * 2);
+  align-items: center;
+}
+
+.surtitre {
+  margin-bottom: 0.5rem;
+  color: var(--bordeaux);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+.hero__photo {
+  border-radius: var(--rayon);
+}
+
+.colonnes {
+  display: grid;
+  gap: var(--espace);
+}
+
+/* 6. Les plats (carte et plat du jour) -------------------- */
+.sommaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sommaire a {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--bordeaux);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* La carte en grille : autant de colonnes de 18rem que possible,
+   donc une seule colonne sur téléphone, sans media query. */
+.grille-plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--espace);
+}
+
+.plat,
+.plat-du-jour {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.plat-du-jour {
+  max-width: 40rem;
+  border-left: 6px solid var(--bordeaux);
+}
+
+.plat__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace);
+}
+
+.plat__entete h3 {
+  margin: 0 0 0.5rem;
+}
+
+.prix {
+  margin: 0;
+  font-weight: 700;
+  color: var(--bordeaux);
+  white-space: nowrap;        /* le prix ne se coupe jamais */
+}
+
+/* Les allergènes ressortent : petites étiquettes jaunes */
+.allergenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: auto 0 0;           /* colle les étiquettes en bas de la carte */
+  padding: 0;
+  list-style: none;
+}
+
+.allergene {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--moutarde);
+  color: var(--encre);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sans-allergene {
+  margin: auto 0 0;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+/* 7. Contact ---------------------------------------------- */
+.contact-grille {
+  display: grid;
+  gap: var(--espace);
+  padding-bottom: calc(var(--espace) * 2);
+}
+
+.contact-grille > .section {
+  padding-block: 0;
+}
+
+.contact-grille > .carte-formulaire {
+  padding: 1.25rem;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 1.5rem;
+}
+
+.horaires {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.horaires caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.horaires th,
+.horaires td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+}
+
+.horaires thead th {
+  background: var(--encre);
+  color: var(--creme);
+}
+
+.carte-formulaire {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.aide {
+  color: var(--gris);
+  font-size: 0.95rem;
+}
+
+.formulaire {
+  display: grid;
+  gap: var(--espace);
+}
+
+.champ {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.champ label {
+  font-weight: 600;
+}
+
+.champ input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--creme);
+  font: inherit;              /* 16 px minimum : pas de zoom auto sur iPhone */
+}
+
+.champ input:focus {
+  border-color: var(--bordeaux);
+}
+
+.champ-ligne {
+  display: grid;
+  gap: var(--espace);
+}
+
+.champ-case {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.champ-case input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--bordeaux);
+}
+
+.formulaire .bouton {
+  justify-self: start;
+}
+
+/* 8. Pied de page ----------------------------------------- */
+.pied {
+  margin-top: calc(var(--espace) * 2);
+  background: var(--encre);
+  color: var(--creme);
+}
+
+.pied__interieur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace);
+  padding-block: calc(var(--espace) * 2);
+}
+
+.pied a {
+  color: var(--moutarde);
+}
+
+/* 9. Écrans plus larges (tablette et ordinateur) ---------- */
+@media (min-width: 40em) {
+  .champ-ligne {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .colonnes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 56em) {
+  .hero__grille {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .contact-grille {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}
+
+/* 10. Respect des réglages « moins d'animations » --------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

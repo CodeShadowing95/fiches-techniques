@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Bistrot de Camille · Cuisine de saison à Paris</title>
+  <meta name="description" content="Le Bistrot de Camille, cuisine de saison faite maison au cœur des Halles, à Paris.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="logo" href="index.html">Le Bistrot <span>de Camille</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="carte.html">La carte</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="conteneur hero__grille">
+        <div>
+          <p class="surtitre">Cuisine de saison, faite maison</p>
+          <h1>Une cuisine de marché, au cœur des Halles</h1>
+          <p class="chapo">Chaque matin, nous choisissons les produits chez nos producteurs. Chaque midi et chaque soir, nous les cuisinons simplement, pour qu'ils gardent tout leur goût.</p>
+          <a class="bouton" href="carte.html">Voir la carte</a>
+        </div>
+        <img class="hero__photo" src="images/plat-du-jour.svg" width="640" height="480"
+             alt="Assiette de blanquette de veau, riz et carottes glacées">
+      </div>
+    </section>
+
+    <section class="conteneur section" aria-labelledby="titre-plat-du-jour">
+      <h2 id="titre-plat-du-jour">Le plat du jour</h2>
+      <article class="plat-du-jour">
+        <div class="plat__entete">
+          <h3>Blanquette de veau à l'ancienne</h3>
+          <p class="prix">16,50&nbsp;€</p>
+        </div>
+        <p>Veau mijoté trois heures, sauce crémée au citron, riz pilaf et carottes glacées.</p>
+        <ul class="allergenes" aria-label="Allergènes">
+          <li class="allergene">Lait</li>
+          <li class="allergene">Œuf</li>
+          <li class="allergene">Céleri</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="conteneur section" aria-labelledby="titre-maison">
+      <h2 id="titre-maison">La maison</h2>
+      <div class="colonnes">
+        <p>Le Bistrot de Camille, c'est trente couverts, une cuisine ouverte et une carte courte qui change avec les saisons. Tout est préparé sur place : les fonds, les sauces, le pain et les desserts.</p>
+        <p>Les allergènes de chaque plat sont indiqués sur la carte. Une question ou un régime particulier ? Dites-le-nous en réservant, nous adapterons votre assiette.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <p><strong>Le Bistrot de Camille</strong><br>12 rue des Halles, 75001 Paris</p>
+      <p>Du mardi au samedi, midi et soir<br><a href="tel:+33199001234">01 99 00 12 34</a></p>
+    </div>
+  </footer>
+</body>
+</html>
